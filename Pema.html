@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pema Hospital staff portal</title>
+<link rel="stylesheet" href="Hospital.css">
+</head>
+<body>
+
+<section class="login" id="login">
+  <div class="hero">
+    <h1>Pema Hospital staff portal</h1>
+    <p>Sign in to see your own work and your department’s activity. New staff can create an account in under a minute.</p>
+  </div>
+  <div class="panel">
+    <div class="tabs" role="tablist" aria-label="Sign in or create an account">
+      <button type="button" role="tab" id="tab-in" data-tab="in" aria-selected="true" aria-controls="form-in">Sign in</button>
+      <button type="button" role="tab" id="tab-up" data-tab="up" aria-selected="false" aria-controls="form-up">Create account</button>
+    </div>
+
+    <form id="form-in" class="stack" role="tabpanel" aria-labelledby="tab-in">
+      <h2>Welcome back</h2>
+      <div><label for="em">Staff email</label><input id="em" type="email" autocomplete="username" required></div>
+      <div><label for="pw">Password</label><input id="pw" type="password" autocomplete="current-password" required></div>
+      <div class="err" id="err-in" role="alert"></div>
+      <button class="btn" type="submit">Sign in</button>
+      <p class="hint">First time here? <button type="button" class="link" data-tab="up">Create your staff account</button></p>
+    </form>
+
+    <form id="form-up" class="stack" role="tabpanel" aria-labelledby="tab-up" hidden>
+      <h2>Create your staff account</h2>
+      <div><label for="su-name">Full name</label><input id="su-name" autocomplete="name" required placeholder="e.g. Dr. Amina Otieno"></div>
+      <div><label for="su-em">Staff email</label><input id="su-em" type="email" autocomplete="username" required placeholder="name@pemahospital.org"></div>
+      <div class="row2">
+        <div><label for="su-role">I am a</label><select id="su-role" required></select></div>
+        <div><label for="su-dept">Department</label><select id="su-dept" required disabled></select></div>
+      </div>
+      <div><label for="su-pw">Password</label><input id="su-pw" type="password" autocomplete="new-password" minlength="8" required aria-describedby="pw-hint"><small class="hint" id="pw-hint">At least 8 characters.</small></div>
+      <div><label for="su-pw2">Confirm password</label><input id="su-pw2" type="password" autocomplete="new-password" required></div>
+      <div class="err" id="err-up" role="alert"></div>
+      <button class="btn" type="submit">Create account</button>
+      <p class="hint">Already registered? <button type="button" class="link" data-tab="in">Sign in</button></p>
+    </form>
+  </div>
+</section>
+
+<div id="app">
+  <aside>
+    <h2>Pema Hospital</h2>
+    <nav id="nav" aria-label="Main"></nav>
+    <div class="who"><b id="wn"></b><span id="wr"></span><br><button class="btn ghost sm" id="out" type="button">Sign out</button></div>
+  </aside>
+  <main id="main"></main>
+</div>
+
+<script src="Hospital.js"></script>
+</body>
+</html>
